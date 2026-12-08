@@ -1,0 +1,5 @@
+# RegLoRA with bf16 encoder and batch 4 x 4 (setting shared with the full fine-tuning comparison and the 1/4 split)
+_base_: ../_base_/default.yaml
+precision: bf16
+data: {split: '1_8'}
+optim: {batch_size: 4, accum: 4}

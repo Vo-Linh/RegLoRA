@@ -1,0 +1,6 @@
+# Encoder ablation: full fine-tuning of ViT-L (encoder lr 1e-5) + pseudo-labels + L_U, same setting as reglora_bf16.yaml
+_base_: ../_base_/default.yaml
+precision: bf16
+data: {split: '1_8'}
+model: {encoder: full}
+optim: {batch_size: 4, accum: 4}

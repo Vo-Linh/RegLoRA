@@ -1,0 +1,45 @@
+# Shared defaults. Every experiment config inherits from this file via `_base_`.
+seed: 0
+precision: fp32            # fp32 | bf16 (encoder under bf16 autocast; neck / decoder / losses in fp32 with TF32)
+eval_every: 1250           # also evaluate at this interval (0 = only at the end); the reported number is always the LAST iteration
+ckpt_every: 250            # resumable checkpoint interval
+
+data:
+  root: data/OpenEarthMap                  # images/{train,val}/*.tif, annotations/{train,val}/*.tif (see docs/DATA.md)
+  split_dir: data/splits/oem_city_biased
+  split: '1_8'
+  crop: 512
+  test_size: 1024
+
+model:
+  arch: vit_large_patch16_dinov3
+  pretrained: pretrained/dinov3_vitl16_sat493m/model.safetensors
+  encoder: lora            # lora | full | frozen
+  rank: 8
+  alpha: 16.0
+  layers: [5, 11, 17, 23]
+
+optim:
+  iters: 2500
+  batch_size: 8            # labeled crops per chunk (and as many unlabeled crops for self-training)
+  accum: 2                 # chunks per optimisation step -> effective batch 16
+  head_lr: 1.0e-3          # neck + UPerNet decoder
+  lora_lr: 1.0e-4
+  full_lr: 1.0e-5          # encoder lr when model.encoder = full
+
+selftrain:
+  enabled: true
+  threshold: 0.968         # pseudo-label confidence threshold
+  ema: 0.996               # teacher EMA momentum
+  warmup: 250              # linear ramp-up of the unlabeled loss weight
+
+anchor_loss:               # L_U, label-free anchor regulariser on unlabeled pixels
+  weight: 0.05             # lambda_U; 0 disables it (pseudo-labels only)
+  encoder_grad: false      # true: L_U also back-propagates into LoRA
+  num_anchors: 32
+  tau: 0.1
+  em_steps: 3
+  margin: 0.3
+  w_inter: 0.5
+  bank_ema: 0.999
+  max_spread: 0.9

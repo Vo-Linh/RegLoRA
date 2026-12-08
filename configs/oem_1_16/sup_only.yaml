@@ -1,0 +1,4 @@
+# Ablation: LoRA, labeled images only
+_base_: ../_base_/default.yaml
+data: {split: '1_16'}
+selftrain: {enabled: false}

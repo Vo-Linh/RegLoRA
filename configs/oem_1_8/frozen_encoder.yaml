@@ -1,0 +1,5 @@
+# Encoder ablation: frozen ViT-L, only neck + decoder trained on labeled images
+_base_: ../_base_/default.yaml
+data: {split: '1_8'}
+model: {encoder: frozen}
+selftrain: {enabled: false}

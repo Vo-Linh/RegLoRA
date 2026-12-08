@@ -1,0 +1,5 @@
+# RegLoRA on the 1/4 city-biased split (bf16 encoder, batch 4 x 4)
+_base_: ../_base_/default.yaml
+precision: bf16
+data: {split: '1_4'}
+optim: {batch_size: 4, accum: 4}

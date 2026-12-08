@@ -1,0 +1,9 @@
+# tested with python 3.10, torch 2.0.0 + CUDA 11.8 (install torch first, see README)
+timm==1.0.26
+transformers==4.40.2
+kornia==0.8.2
+safetensors==0.7.0
+opencv-python-headless>=4.5,<5
+numpy>=1.24,<2
+pyyaml>=6.0
+huggingface_hub>=0.23

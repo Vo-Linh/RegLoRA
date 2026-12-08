@@ -1,0 +1,4 @@
+# Ablation: LoRA + pseudo-labels, no L_U
+_base_: ../_base_/default.yaml
+data: {split: '1_16'}
+anchor_loss: {weight: 0.0}
